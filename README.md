@@ -1,15 +1,20 @@
 # Velora
 
-![Velora](assets/velora.png)
+<img src="assets/velora.png" alt="Velora" width="220" />
 
-Velora is a call-first reminder experience that feels cinematic but stays practical. Schedule a reminder, get a real call at the right time, and track every outcome in a clean, focused timeline.
+Velora turns reminders into real conversations. You schedule a moment, Velora calls at the right time, and the outcome lands in a clean activity timeline so you always know what happened.
 
-## Highlights
+## Why Velora
 
-- Call-based reminders with a polished mobile UI
-- Real-time updates via Supabase
-- Fast creation flow with voice preview
-- Designed for a premium, futuristic aesthetic
+- Calls cut through the noise when notifications get ignored
+- A fast, focused creation flow keeps friction low
+- Realtime sync means every device stays up to date
+
+## What it does
+
+- Create voice reminders with title, details, and timing
+- Track outcomes like call delivered, failed, or completed
+- Search and filter reminders by status
 
 ## Tech stack
 
