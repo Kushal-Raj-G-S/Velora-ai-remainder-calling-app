@@ -1,116 +1,144 @@
 # Velora
 
 <div align="center">
-	<img src="assets/velora.png" alt="Velora" width="220" />
-	<p><strong>Velora</strong> turns reminders into real conversations. Schedule a moment, get a call at the right time, and track every outcome in a clean activity timeline.</p>
+
+<img src="assets/velora.png" width="180" alt="Velora Logo"/>
+
+# Velora
+
+### 📞 AI-powered voice reminders that actually reach you.
+
+<p align="center">
+  Velora transforms forgotten reminders into real conversations through intelligent voice-call based reminders, realtime syncing, and a futuristic mobile experience.
+</p>
+
+<br/>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React%20Native-Mobile%20App-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
+  <img src="https://img.shields.io/badge/Expo-Framework-000020?style=for-the-badge&logo=expo"/>
+  <img src="https://img.shields.io/badge/Supabase-Realtime%20Backend-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white"/>
+  <img src="https://img.shields.io/badge/TypeScript-Strict%20Typing-3178C6?style=for-the-badge&logo=typescript&logoColor=white"/>
+</p>
+
+<p align="center">
+  <a href="#-why-velora">Why Velora</a> •
+  <a href="#-features">Features</a> •
+  <a href="#-architecture">Architecture</a> •
+  <a href="#-local-setup">Setup</a>
+</p>
+
 </div>
 
-## Overview
+---
 
-Velora is a call-first reminder app built with Expo + React Native and backed by Supabase. It combines a polished, futuristic UI with realtime data updates and a clear workflow: create a reminder, receive the call, then see the outcome logged in the Activity timeline.
+# 💡 Why Velora?
 
-## Product goals
+Most reminder apps fail for one simple reason:
 
-- Replace easily ignored push notifications with phone calls
-- Reduce friction to set a reminder in under a minute
-- Provide reliable, realtime outcomes across devices
+People ignore notifications.
 
-## Core features
+Velora replaces passive notifications with **actual voice calls**, making reminders feel urgent, personal, and difficult to dismiss. Instead of silently vibrating in the background like every other forgotten productivity app, Velora actively reaches the user at the right moment and logs every interaction in a realtime activity timeline.
 
-- Voice reminder creation with title, notes, time, repeat, and urgency
-- Realtime reminders list with filtering and search
-- Activity timeline for call outcomes and reminder events
-- Secure auth and profile data via Supabase
-- Beautiful, immersive UI with ambient gradients and depth
+This project was built with a product-first mindset focused on:
 
-## Screens
+- 📞 Human-centered reminder delivery
+- ⚡ Fast reminder creation
+- 🔄 Realtime synchronization
+- 🎨 Premium mobile experience
+- 📊 Clear reminder accountability
 
-- Home: snapshot widgets and quick actions
-- Reminders: list, filter, search, and quick create
-- Activity: timeline of call outcomes
-- Settings: profile and notification metadata
-- Create Reminder: full scheduling flow
+---
 
-## Architecture
+# ✨ Features
 
-Velora follows a straightforward screen + component architecture:
+## 📞 Smart Voice Reminder System
+- Create reminders with title, notes, urgency, repeat rules, and scheduling
+- Designed for future AI voice-call integrations
+- Built for fast reminder creation with minimal friction
 
-- `src/screens` contains screen-level containers and data loading
-- `src/components` contains reusable UI primitives
-- `src/navigation` holds stacks and tabs
-- `src/theme` defines design tokens and styling utilities
-- `src/lib` contains service clients (Supabase)
-- `src/types` holds TypeScript types shared across features
+## 🔄 Realtime Sync
+- Supabase realtime subscriptions keep reminders instantly updated
+- Activity timeline updates live across sessions and devices
 
-## Data model (Supabase)
+## 📊 Activity Timeline
+- Track reminder events and call outcomes
+- Clear historical logs for accountability and visibility
 
-Velora uses Supabase for auth, user profiles, and reminder data.
+## 🔍 Search & Filtering
+- Quickly find reminders through filters and search
+- Designed for scalability as reminder volume grows
 
-### `profiles`
+## 🎨 Modern UI System
+- Ambient gradients and futuristic mobile aesthetics
+- Centralized design system for consistency
+- Reusable UI primitives for maintainability
 
-- `id` (uuid, PK) — Supabase auth user id
-- `email` (text)
-- `phone` (text)
-- `timezone` (text)
+---
 
-### `reminders`
+# 📱 App Screens
 
-- `id` (uuid, PK)
-- `user_id` (uuid, FK -> profiles.id)
-- `title` (text)
-- `notes` (text, nullable)
-- `scheduled_at` (timestamptz)
-- `repeat_rule` (text: none|daily|weekly|monthly)
-- `status` (text: scheduled|pending|completed|canceled)
-- `urgency` (text: low|normal|high|critical)
-- `phone` (text)
+| Home | Reminders | Activity |
+|------|------|------|
+| ![](assets/home.png) | ![](assets/reminders.png) | ![](assets/activity.png) |
 
-### `reminder_events` (activity timeline)
+> Replace placeholder screenshots with actual app captures. Humans trust visuals more than paragraphs. Primitive behavior, but extremely effective.
 
-- `id` (uuid, PK)
-- `user_id` (uuid, FK -> profiles.id)
-- `reminder_id` (uuid, FK -> reminders.id, nullable)
-- `event_type` (text)
-- `detail` (text)
-- `payload` (jsonb)
-- `created_at` (timestamptz)
+---
 
-## Realtime behavior
+# 🏗 Architecture
 
-- Reminders screen subscribes to `reminders` changes via Supabase realtime
-- Activity screen subscribes to `reminder_events` for live updates
-- Pull-to-refresh is supported to force a sync
+```mermaid
+graph TD
 
-## Theming and design system
+A[React Native App] --> B[Supabase Backend]
 
-- Centralized color palette, spacing, typography, and shadows under `src/theme`
-- Consistent text rendering via `AppText`
-- Reusable controls like `SegmentedControl`, `SearchInput`, and `PrimaryButton`
+B --> C[Authentication]
+B --> D[Realtime Database]
+B --> E[Reminder Events]
+B --> F[Profiles]
 
-## Local setup
-
-1. Install dependencies: `npm install`
-2. Start the dev server: `npm run start`
-
-## Environment variables
-
-Create an `.env` file or set these in your environment:
-
-- `EXPO_PUBLIC_SUPABASE_URL`
-- `EXPO_PUBLIC_SUPABASE_ANON_KEY`
-
-## Android build (APK)
-
-1. Install EAS CLI: `npm install -g eas-cli`
-2. Log in: `eas login`
-3. Configure build (first time only): `eas build:configure`
-4. Build an APK: `eas build -p android --profile preview`
-
-The build output page provides the APK download link.
-
-## Repository structure
-
+A --> G[UI Components]
+A --> H[Navigation]
+A --> I[Theme System]
 ```
+
+---
+
+# ⚙️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| React Native | Cross-platform mobile development |
+| Expo | Development workflow and tooling |
+| TypeScript | Type-safe scalable development |
+| Supabase | Auth, database, realtime subscriptions |
+| React Navigation | App navigation management |
+
+---
+
+# 🧠 Engineering Decisions
+
+## Why React Native + Expo?
+- Faster iteration speed
+- Native mobile feel with a shared codebase
+- Easier deployment workflow
+
+## Why Supabase?
+- Realtime subscriptions out of the box
+- Authentication + database in a single backend platform
+- Rapid backend development without unnecessary infrastructure overhead
+
+## Why TypeScript?
+- Safer scaling
+- Better maintainability
+- Stronger developer experience for larger codebases
+
+---
+
+# 📂 Project Structure
+
+```bash
 .
 ├── App.tsx
 ├── app.json
@@ -127,6 +155,164 @@ The build output page provides the APK download link.
 └── tsconfig.json
 ```
 
-## Assets
+---
 
-- App icon and splash: `assets/velora.png`
+# 📡 Realtime Behavior
+
+Velora uses Supabase realtime subscriptions for live synchronization.
+
+### Realtime Flows
+- 🔄 Reminder creation updates instantly
+- 📞 Call outcome events appear live in Activity
+- 📱 Pull-to-refresh supported for manual sync
+
+---
+
+# 🗄 Database Schema
+
+## `profiles`
+
+| Field | Type |
+|---|---|
+| id | uuid |
+| email | text |
+| phone | text |
+| timezone | text |
+
+---
+
+## `reminders`
+
+| Field | Type |
+|---|---|
+| id | uuid |
+| user_id | uuid |
+| title | text |
+| notes | text |
+| scheduled_at | timestamptz |
+| repeat_rule | none / daily / weekly / monthly |
+| status | scheduled / pending / completed / canceled |
+| urgency | low / normal / high / critical |
+| phone | text |
+
+---
+
+## `reminder_events`
+
+| Field | Type |
+|---|---|
+| id | uuid |
+| user_id | uuid |
+| reminder_id | uuid |
+| event_type | text |
+| detail | text |
+| payload | jsonb |
+| created_at | timestamptz |
+
+---
+
+# 🎨 Design System
+
+Velora follows a centralized theming architecture.
+
+### Includes:
+- 🎨 Shared color palette
+- ✍️ Typography system
+- 📏 Spacing tokens
+- 🌑 Shadow utilities
+- 🧩 Reusable UI primitives
+
+### Core Components
+- `AppText`
+- `PrimaryButton`
+- `SegmentedControl`
+- `SearchInput`
+
+---
+
+# 🚀 Local Setup
+
+## 1️⃣ Install Dependencies
+
+```bash
+npm install
+```
+
+## 2️⃣ Start Development Server
+
+```bash
+npm run start
+```
+
+---
+
+# 🔐 Environment Variables
+
+Create a `.env` file:
+
+```env
+EXPO_PUBLIC_SUPABASE_URL=your_url
+EXPO_PUBLIC_SUPABASE_ANON_KEY=your_key
+```
+
+---
+
+# 📦 Android APK Build
+
+## Install EAS CLI
+
+```bash
+npm install -g eas-cli
+```
+
+## Login
+
+```bash
+eas login
+```
+
+## Configure Build
+
+```bash
+eas build:configure
+```
+
+## Generate APK
+
+```bash
+eas build -p android --profile preview
+```
+
+---
+
+# 🚀 Future Roadmap
+
+- [ ] AI-generated reminder summaries
+- [ ] Twilio voice call integration
+- [ ] Shared reminders
+- [ ] Offline-first synchronization
+- [ ] Wearable support
+- [ ] AI scheduling assistant
+- [ ] Smart urgency prediction
+
+---
+
+# 🤝 Contributing
+
+Contributions, ideas, and improvements are welcome.
+
+If you're building systems that merge AI, realtime infrastructure, and strong product design, this project will probably interest you. Humanity occasionally produces useful things between doomscrolling sessions.
+
+---
+
+# 📜 License
+
+MIT License
+
+---
+
+<div align="center">
+
+### Built with product thinking, realtime systems, and unhealthy amounts of debugging.
+
+</div>
